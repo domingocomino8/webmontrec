@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MONTREC AUTOMOCIÓN S.L."
+version = "1.0.0"
+id = "artifacts/montrec"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21503
+
+[services.development]
+run = "pnpm --filter @workspace/montrec run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/montrec", "run", "build" ]
+publicDir = "artifacts/montrec/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21503"
+BASE_PATH = "/"
